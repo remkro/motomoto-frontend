@@ -10,13 +10,6 @@ interface AuthModalProps {
     onClose: () => void;
 }
 
-// function TabSwitcher(props: {
-//     onTabChange: (value: (((prevState: ("login" | "register")) => ("login" | "register")) | "login" | "register")) => void,
-//     activeTab: "login" | "register"
-// }) {
-//     return null;
-// }
-
 export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
     const [activeTab, setActiveTab] = useState<'login' | 'register'>('login');
     const [showPassword, setShowPassword] = useState(false);
@@ -62,7 +55,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
     if (!isOpen) return null;
 
     return (
-        <div className="modal-overlay" onClick={onClose}>
+        <div className="modal-overlay">
             <div className="modal-container" onClick={(e) => e.stopPropagation()}>
                 <div className="modal-header">
                     <button className="modal-close" onClick={onClose}>

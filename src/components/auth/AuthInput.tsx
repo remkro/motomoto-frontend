@@ -13,32 +13,38 @@ interface AuthInputProps {
     showPasswordToggle?: boolean;
     showPassword?: boolean;
     onTogglePassword?: () => void;
+    error?: string;
+    isValid?: boolean;
 }
 
 export const AuthInput: React.FC<AuthInputProps> = ({
-                                                 label,
-                                                 type,
-                                                 value,
-                                                 onChange,
-                                                 placeholder,
-                                                 icon,
-                                                 required = false,
-                                                 minLength,
-                                                 showPasswordToggle = false,
-                                                 showPassword = false,
-                                                 onTogglePassword
-                                             }) => {
+                                                        label,
+                                                        type,
+                                                        value,
+                                                        onChange,
+                                                        placeholder,
+                                                        icon,
+                                                        required = false,
+                                                        minLength,
+                                                        showPasswordToggle = false,
+                                                        showPassword = false,
+                                                        onTogglePassword,
+                                                        error,
+                                                        isValid = true
+                                                    }) => {
+    const hasError = !isValid && error;
+
     return (
         <div className="input-group">
             <label className="input-label">{label}</label>
             <div className="input-with-icon">
-                <div className="input-icon">{icon}</div>
+                <div className={`input-icon ${hasError ? 'error' : ''}`}>{icon}</div>
                 <input
                     type={showPasswordToggle ? (showPassword ? "text" : "password") : type}
                     value={value}
                     onChange={(e) => onChange(e.target.value)}
                     placeholder={placeholder}
-                    className="auth-input"
+                    className={`auth-input ${hasError ? 'error' : ''}`}
                     required={required}
                     minLength={minLength}
                 />
@@ -52,6 +58,11 @@ export const AuthInput: React.FC<AuthInputProps> = ({
                     </button>
                 )}
             </div>
+            {hasError && (
+                <div className="input-error">
+                    {error}
+                </div>
+            )}
         </div>
     );
 };

@@ -714,6 +714,87 @@ body {
     color: #2563eb;
 }
 
+/* Validation Error Styles */
+.auth-input.error {
+    border-color: #ef4444;
+    background-color: #fef2f2;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.auth-input.error:hover {
+    border-color: #dc2626;
+    background-color: #fef2f2;
+}
+
+.auth-input.error:focus {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.input-icon.error {
+    color: #ef4444;
+}
+
+.input-error {
+    color: #ef4444;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    animation: slideInError 0.2s ease-out;
+}
+
+@keyframes slideInError {
+    from {
+        opacity: 0;
+        transform: translateY(-2px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Ensure input group has proper spacing when error is shown */
+.input-group {
+    margin-bottom: 4px;
+}
+
+.input-group:has(.input-error) {
+    margin-bottom: 8px;
+}
+
+/* Smooth transitions for validation states */
+.auth-input {
+    transition: all 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-icon {
+    transition: color 0.2s ease;
+}
+
+/* Success state (optional - for when field is valid) */
+.auth-input.success {
+    border-color: #22c55e;
+    background-color: #f0fdf4;
+}
+
+.auth-input.success:hover {
+    border-color: #16a34a;
+    background-color: #f0fdf4;
+}
+
+.auth-input.success:focus {
+    border-color: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+}
+
+.input-icon.success {
+    color: #22c55e;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
     .header-content {
